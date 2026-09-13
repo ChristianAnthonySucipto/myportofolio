@@ -1,20 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id" class="scroll-smooth">
 
 <head>
     <meta charset="UTF-8">
-    <title>My Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christian Anthony Sucipto - Portfolio</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
     <style>
         body {
-            margin: 0;
-            background-color: #050505;
-            color: white;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F8F9FE;
+            color: #2D3748;
             overflow-x: hidden;
         }
 
-        .aurora-bg {
+        /* Organic Background Blobs */
+        .bg-blob-container {
             position: fixed;
             top: 0;
             left: 0;
@@ -22,155 +24,154 @@
             height: 100vh;
             z-index: -1;
             overflow: hidden;
-            background: #0f172a;
-        }
-
-        .aurora-blob {
-            position: absolute;
-            filter: blur(90px);
-            opacity: 0.5;
-            animation: moveAurora 20s infinite alternate ease-in-out;
-            border-radius: 50%;
-        }
-
-        .blob-wrapper {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
             pointer-events: none;
-            will-change: transform;
+        }
+
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.45;
+            border-radius: 50%;
+            animation: floatBlob 22s infinite alternate ease-in-out;
         }
 
         .blob-1 {
-            top: -10%;
-            left: -10%;
-            width: 50vw;
-            height: 50vw;
-            background: #7e22ce;
-            animation-duration: 25s;
+            top: -15%;
+            right: -10%;
+            width: 55vw;
+            height: 55vw;
+            background: linear-gradient(135deg, #5846E0 0%, #8E7CFF 100%);
         }
 
         .blob-2 {
-            top: 40%;
-            right: -20%;
+            bottom: -20%;
+            left: -15%;
             width: 60vw;
             height: 60vw;
-            background: #3b82f6;
-            animation-delay: -5s;
+            background: linear-gradient(135deg, #6C5CE7 0%, #A29BFE 100%);
+            animation-delay: -7s;
         }
 
         .blob-3 {
-            bottom: -20%;
-            left: 20%;
-            width: 55vw;
-            height: 55vw;
-            background: #06b6d4;
-            animation-duration: 30s;
-            animation-delay: -10s;
+            top: 45%;
+            left: 30%;
+            width: 35vw;
+            height: 35vw;
+            background: #E0D9FF;
+            animation-delay: -14s;
+            opacity: 0.6;
         }
 
-        @keyframes moveAurora {
-            0% {
-                transform: translate(0, 0) scale(1);
-            }
-
-            33% {
-                transform: translate(50px, -50px) scale(1.1);
-            }
-
-            66% {
-                transform: translate(-30px, 40px) scale(0.9);
-            }
-
-            100% {
-                transform: translate(40px, 60px) scale(1.05);
-            }
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(40px, -50px) scale(1.08); }
+            100% { transform: translate(-30px, 30px) scale(0.95); }
         }
 
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F8F9FE;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C4B5FD;
+            border-radius: 99px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8B5CF6;
+        }
     </style>
 </head>
 
-<body class="bg-gradient-to-br from-gray-900 via-black to-gray-800 text-white font-[Poppins]">
+<body class="min-h-screen flex flex-col antialiased selection:bg-purple-500 selection:text-white">
 
-    <div class="aurora-bg">
-        <div class="blob-wrapper" data-speed="0.03">
-            <div class="aurora-blob blob-1"></div>
-        </div>
-        <div class="blob-wrapper" data-speed="0.06">
-            <div class="aurora-blob blob-2"></div>
-        </div>
-        <div class="blob-wrapper" data-speed="0.04">
-            <div class="aurora-blob blob-3"></div>
-        </div>
+    <!-- Background Blobs -->
+    <div class="bg-blob-container">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
     </div>
 
-    <nav
-        class="p-4 flex justify-between items-center backdrop-blur bg-white/5 border-b border-white/10 sticky top-0 z-50">
-        <h1 class="text-xl font-bold tracking-wide">
-            <a href="/">My Portfolio</a>
-        </h1>
-        <div class="flex items-center gap-4">
-            @auth
-                <a href="/projects/create"
-                    class="text-sm bg-blue-500/20 text-blue-300 border border-blue-500/30 px-4 py-2 rounded-xl hover:bg-blue-500 hover:text-white transition">
-                    + Project
-                </a>
-                <form action="{{ route('logout') }}" method="POST" class="inline">
-                    @csrf
-                    <button
-                        class="text-sm bg-red-500/20 text-red-300 border border-red-500/30 px-4 py-2 rounded-xl hover:bg-red-500 hover:text-white transition">
-                        Logout
-                    </button>
-                </form>
-            @else
-                <a href="{{ route('login') }}"
-                    class="bg-gradient-to-r from-blue-500 to-purple-500 px-6 py-2 rounded-xl hover:scale-105 transition shadow-lg shadow-blue-500/20">
-                    Login
-                </a>
-            @endauth
+    <!-- Top Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-white/70 backdrop-blur-md border-b border-purple-100/60 shadow-xs transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            
+            <!-- Brand Logo -->
+            <a href="/" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 to-purple-500 text-white font-black text-lg flex items-center justify-center shadow-md shadow-purple-500/30 group-hover:scale-105 transition duration-300">
+                    C
+                </div>
+                <span class="text-xl font-extrabold tracking-tight text-gray-900 group-hover:text-purple-600 transition">
+                    Christian<span class="text-purple-600">.</span>
+                </span>
+            </a>
+
+            <!-- Navigation Links -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-gray-600">
+                <a href="/#home" class="hover:text-purple-600 transition">Home</a>
+                <a href="/#about" class="hover:text-purple-600 transition">About</a>
+                <a href="/#skills" class="hover:text-purple-600 transition">Skills</a>
+                <a href="/#portfolio" class="hover:text-purple-600 transition">Portfolio</a>
+                <a href="/#contact" class="hover:text-purple-600 transition">Contact</a>
+            </div>
+
+            <!-- Auth / Actions -->
+            <div class="flex items-center gap-3">
+                @auth
+                    <span class="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-50 text-purple-700 font-bold text-xs border border-purple-200/60">
+                        <span>👤</span> {{ Auth::user()->name }}
+                    </span>
+
+                    <a href="{{ route('projects.create') }}" 
+                        class="text-xs font-bold px-4 py-2 rounded-full bg-purple-100 hover:bg-purple-200 text-purple-700 transition">
+                        + Proyek
+                    </a>
+
+                    <form action="{{ route('logout') }}" method="POST" class="inline">
+                        @csrf
+                        <button type="submit" 
+                            class="text-xs font-bold px-4 py-2 rounded-full bg-gray-100 hover:bg-red-50 text-gray-600 hover:text-red-600 transition">
+                            Logout
+                        </button>
+                    </form>
+                @else
+                    <a href="{{ route('login') }}" 
+                        class="text-xs font-bold text-gray-700 hover:text-purple-600 px-3 py-2 transition">
+                        Login
+                    </a>
+                    <a href="{{ route('register') }}" 
+                        class="text-xs font-bold px-5 py-2.5 rounded-full bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-600 hover:from-indigo-700 hover:to-purple-700 text-white shadow-md shadow-purple-500/25 hover:shadow-purple-500/40 hover:scale-105 active:scale-95 transition duration-200">
+                        Register
+                    </a>
+                @endauth
+            </div>
+
         </div>
     </nav>
 
-    <div class="p-6 max-w-6xl mx-auto">
+    <!-- Main Content Area -->
+    <main class="flex-grow">
         @yield('content')
-    </div>
+    </main>
 
-    <script>
-        const wrappers = document.querySelectorAll('.blob-wrapper');
-        
-        let mouseX = window.innerWidth / 2;
-        let mouseY = window.innerHeight / 2;
-        let currentX = mouseX;
-        let currentY = mouseY;
-        let hasMoved = false;
+    <!-- Footer -->
+    <footer class="bg-white/60 backdrop-blur-md border-t border-purple-100/60 py-8 text-center text-xs text-gray-500">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2 font-bold text-gray-700">
+                <div class="w-6 h-6 rounded-lg bg-purple-600 text-white text-xs flex items-center justify-center font-black">C</div>
+                Christian Anthony Sucipto
+            </div>
+            <p>© {{ date('Y') }} All Rights Reserved. Computer Science @ Binus Malang B2028.</p>
+            <div class="flex items-center gap-4 text-gray-400 font-medium">
+                <a href="https://github.com" target="_blank" class="hover:text-purple-600 transition">GitHub</a>
+                <a href="https://linkedin.com" target="_blank" class="hover:text-purple-600 transition">LinkedIn</a>
+                <a href="https://instagram.com" target="_blank" class="hover:text-purple-600 transition">Instagram</a>
+            </div>
+        </div>
+    </footer>
 
-        window.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-            if (!hasMoved) {
-                hasMoved = true;
-            }
-        });
-
-        function animate() {
-            // Smooth easing
-            currentX += (mouseX - currentX) * 0.05;
-            currentY += (mouseY - currentY) * 0.05;
-
-            // Update background blobs for "dragged" effect
-            wrappers.forEach(wrapper => {
-                const speed = parseFloat(wrapper.getAttribute('data-speed'));
-                const offsetX = (currentX - window.innerWidth / 2) * speed;
-                const offsetY = (currentY - window.innerHeight / 2) * speed;
-                wrapper.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
-            });
-
-            requestAnimationFrame(animate);
-        }
-        animate();
-    </script>
 </body>
 
 </html>

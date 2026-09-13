@@ -13,7 +13,7 @@
         }
 
         .animate-shimmer {
-            background: linear-gradient(90deg, #fff 0%, #3b82f6 25%, #8b5cf6 50%, #3b82f6 75%, #fff 100%);
+            background: linear-gradient(90deg, #4C1D95 0%, #3B82F6 30%, #7C3AED 60%, #4C1D95 100%);
             background-size: 200% auto;
             color: transparent;
             -webkit-background-clip: text;
@@ -43,80 +43,70 @@
         <!-- Back Button -->
         <div class="mb-10 fade-up" style="animation-delay: 0.1s">
             <a href="{{ route('home') }}"
-                class="group flex items-center gap-3 text-gray-400 hover:text-white transition-all w-fit px-6 py-3 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20">
+                class="group flex items-center gap-3 text-purple-700 hover:text-purple-900 font-semibold transition-all w-fit px-6 py-3 rounded-2xl bg-white/80 border border-purple-100 shadow-sm hover:shadow-md hover:bg-white">
                 <span class="transform group-hover:-translate-x-1 transition-transform">←</span>
-                <span class="font-medium tracking-wide">Back</span>
+                <span class="font-semibold tracking-wide">Kembali</span>
             </a>
         </div>
 
         <!-- Animated Title -->
-        <div class="mb-12 fade-up" style="animation-delay: 0.2s">
-            <h1 class="text-5xl md:text-7xl font-black mb-6 flex items-center gap-6">
-                <span
-                    class="bg-white p-4 rounded-3xl border border-white/20 text-3xl shadow-[0_0_30px_rgba(255,255,255,0.2)] text-black">✏️</span>
-                <span class="animate-shimmer tracking-tighter">Edit Project</span>
+        <div class="mb-10 fade-up" style="animation-delay: 0.2s">
+            <h1 class="text-4xl sm:text-6xl font-black mb-4 flex items-center gap-4">
+                <span class="bg-white p-3 rounded-2xl border border-purple-100 shadow-md text-2xl">✏️</span>
+                <span class="animate-shimmer tracking-tight">Edit Proyek</span>
             </h1>
-            <p class="text-gray-400 text-xl md:text-2xl font-medium ml-2">
-                Refine your masterpiece and keep it up to date.
+            <p class="text-gray-600 text-lg font-medium ml-1">
+                Perbarui informasi karya Anda agar selalu up to date.
             </p>
         </div>
 
         <!-- Form Container -->
-        <div class="bg-white/5 backdrop-blur-3xl p-10 md:p-16 rounded-[4rem] border border-white/10 shadow-[0_40px_100px_-20px_rgba(0,0,0,0.7)] fade-up"
+        <div class="bg-white/90 backdrop-blur-xl p-8 md:p-14 rounded-3xl border border-purple-100/80 shadow-xl fade-up"
             style="animation-delay: 0.3s">
             <form action="{{ route('projects.update', $project->id) }}" method="POST" enctype="multipart/form-data"
-                class="space-y-10">
+                class="space-y-8">
                 @csrf
                 @method('PUT')
 
-                <div class="space-y-3">
-                    <label class="block text-base font-bold text-gray-200 ml-2 tracking-wide">Project Title</label>
+                <div class="space-y-2">
+                    <label class="block text-base font-bold text-gray-800 tracking-wide">Judul Proyek</label>
                     <input type="text" name="title" value="{{ old('title', $project->title) }}"
-                        placeholder="e.g. My Awesome Portfolio" required
-                        class="w-full p-5 rounded-2xl bg-black/40 border border-white/10 text-white focus:border-white/30 focus:ring-8 focus:ring-white/5 transition-all outline-none placeholder:text-gray-600 text-lg">
+                        placeholder="Contoh: My Awesome Portfolio" required
+                        class="w-full p-4 rounded-xl bg-gray-50 border border-purple-200 text-gray-900 focus:bg-white focus:border-purple-600 focus:ring-4 focus:ring-purple-100 transition-all outline-none placeholder:text-gray-400 text-base">
                 </div>
 
-                <div class="space-y-3">
-                    <label class="block text-base font-bold text-gray-200 ml-2 tracking-wide">Description</label>
-                    <textarea name="description" placeholder="Explain why this project is amazing..." rows="5" required
-                        class="w-full p-5 rounded-2xl bg-black/40 border border-white/10 text-white focus:border-white/30 focus:ring-8 focus:ring-white/5 transition-all outline-none placeholder:text-gray-600 text-lg">{{ old('description', $project->description) }}</textarea>
+                <div class="space-y-2">
+                    <label class="block text-base font-bold text-gray-800 tracking-wide">Deskripsi</label>
+                    <textarea name="description" placeholder="Jelaskan detail proyek ini..." rows="5" required
+                        class="w-full p-4 rounded-xl bg-gray-50 border border-purple-200 text-gray-900 focus:bg-white focus:border-purple-600 focus:ring-4 focus:ring-purple-100 transition-all outline-none placeholder:text-gray-400 text-base">{{ old('description', $project->description) }}</textarea>
                 </div>
 
-                <div class="space-y-3">
-                    <label class="block text-base font-bold text-gray-200 ml-2 tracking-wide">Technologies Involved</label>
+                <div class="space-y-2">
+                    <label class="block text-base font-bold text-gray-800 tracking-wide">Teknologi yang Digunakan (Tech Stack)</label>
                     <input type="text" name="tech_stack" value="{{ old('tech_stack', $project->tech_stack) }}"
                         placeholder="Laravel, React, Tailwind CSS..." required
-                        class="w-full p-5 rounded-2xl bg-black/40 border border-white/10 text-white focus:border-white/30 focus:ring-8 focus:ring-white/5 transition-all outline-none placeholder:text-gray-600 text-lg">
+                        class="w-full p-4 rounded-xl bg-gray-50 border border-purple-200 text-gray-900 focus:bg-white focus:border-purple-600 focus:ring-4 focus:ring-purple-100 transition-all outline-none placeholder:text-gray-400 text-base">
                 </div>
 
-                <div class="space-y-6">
-                    <label class="block text-base font-bold text-gray-200 ml-2 tracking-wide">Image</label>
+                <div class="space-y-4">
+                    <label class="block text-base font-bold text-gray-800 tracking-wide">Gambar Proyek</label>
 
                     @if($project->image)
                         <div class="relative group w-fit">
-                            <div
-                                class="absolute -inset-1 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-500">
-                            </div>
                             <img src="{{ asset('storage/' . $project->image) }}"
-                                class="relative h-32 w-auto rounded-2xl border border-white/20 object-cover">
-                            <p class="mt-2 text-xs text-gray-500 text-center uppercase tracking-widest font-bold">Current Image
-                            </p>
+                                class="h-36 w-auto rounded-xl border border-purple-200 object-cover shadow-sm">
+                            <p class="mt-2 text-xs text-gray-500 font-bold uppercase tracking-wider">Gambar Saat Ini</p>
                         </div>
                     @endif
 
-                    <div class="group relative">
-                        <div
-                            class="absolute inset-0 bg-white/5 blur-2xl opacity-0 group-hover:opacity-100 transition duration-500 pointer-events-none">
-                        </div>
-                        <input type="file" name="image"
-                            class="relative w-full p-5 rounded-2xl bg-black/40 border border-white/10 text-white file:mr-6 file:py-3 file:px-8 file:rounded-xl file:border-0 file:text-sm file:font-black file:bg-white file:text-black hover:file:bg-gray-200 transition-all cursor-pointer text-lg">
-                    </div>
+                    <input type="file" name="image"
+                        class="w-full p-4 rounded-xl bg-gray-50 border border-purple-200 text-gray-700 file:mr-4 file:py-2 file:px-6 file:rounded-lg file:border-0 file:text-sm file:font-bold file:bg-purple-600 file:text-white hover:file:bg-purple-700 transition-all cursor-pointer">
                 </div>
 
-                <div class="pt-8 flex flex-col md:flex-row gap-6">
+                <div class="pt-4 flex flex-col md:flex-row gap-4">
                     <button
-                        class="flex-grow bg-white hover:bg-gray-100 text-black font-black py-6 rounded-2xl shadow-[0_20px_50px_-10px_rgba(255,255,255,0.2)] hover:shadow-[0_20px_60px_-10px_rgba(255,255,255,0.4)] hover:scale-[1.01] active:scale-[0.98] transition-all duration-300 text-xl uppercase tracking-[0.2em]">
-                        Update Project
+                        class="flex-grow bg-purple-600 hover:bg-purple-700 text-white font-bold py-5 rounded-2xl shadow-lg hover:shadow-xl hover:scale-[1.005] active:scale-[0.99] transition-all duration-300 text-lg uppercase tracking-wider">
+                        Perbarui Proyek
                     </button>
                 </div>
             </form>

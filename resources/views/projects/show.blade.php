@@ -13,7 +13,7 @@
         }
 
         .animate-shimmer {
-            background: linear-gradient(90deg, #fff 0%, #3b82f6 25%, #8b5cf6 50%, #3b82f6 75%, #fff 100%);
+            background: linear-gradient(90deg, #4C1D95 0%, #3B82F6 30%, #7C3AED 60%, #4C1D95 100%);
             background-size: 200% auto;
             color: transparent;
             -webkit-background-clip: text;
@@ -44,20 +44,20 @@
         <div class="mb-12">
             <div class="mb-8 fade-up" style="animation-delay: 0.1s">
                 <a href="/"
-                    class="group flex items-center gap-3 text-gray-400 hover:text-white transition-all w-fit px-6 py-3 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20">
+                    class="group flex items-center gap-3 text-purple-700 hover:text-purple-900 font-semibold transition-all w-fit px-6 py-3 rounded-2xl bg-white/80 border border-purple-100 shadow-sm hover:shadow-md hover:bg-white">
                     <span class="transform group-hover:-translate-x-1 transition-transform">←</span>
-                    <span class="font-medium">Back to Projects</span>
+                    <span class="font-semibold">Kembali ke Beranda</span>
                 </a>
             </div>
 
             <div class="fade-up" style="animation-delay: 0.2s">
-                <h1 class="text-5xl md:text-7xl font-black mb-6 animate-shimmer tracking-tighter">
+                <h1 class="text-4xl sm:text-6xl font-extrabold mb-6 animate-shimmer tracking-tight">
                     {{ $project->title }}
                 </h1>
-                <div class="flex flex-wrap gap-4 mb-4">
+                <div class="flex flex-wrap gap-3 mb-4">
                     @foreach(explode(',', $project->tech_stack) as $tech)
                         <span
-                            class="px-5 py-2 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 font-bold text-sm tracking-wide uppercase shadow-[0_0_15px_rgba(59,130,246,0.1)]">
+                            class="px-5 py-2 rounded-xl bg-purple-100/80 border border-purple-200 text-purple-800 font-bold text-xs sm:text-sm tracking-wide uppercase shadow-xs">
                             {{ trim($tech) }}
                         </span>
                     @endforeach
@@ -66,27 +66,27 @@
         </div>
 
         <!-- Main Content Section -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <!-- Visual Component -->
             <div class="lg:col-span-12 fade-up" style="animation-delay: 0.3s">
-                <div class="relative group rounded-[3rem] overflow-hidden border border-white/10 shadow-2xl">
+                <div class="relative group rounded-3xl overflow-hidden border border-purple-100 shadow-xl bg-white">
                     @if($project->image)
                         <img src="{{ asset('storage/' . $project->image) }}"
-                            class="w-full h-auto object-cover max-h-[600px] transform group-hover:scale-[1.02] transition-transform duration-1000">
+                            class="w-full h-auto object-cover max-h-[600px] transform group-hover:scale-[1.01] transition-transform duration-700">
                     @else
-                        <div class="w-full h-[400px] bg-gradient-to-br from-blue-600 via-purple-600 to-indigo-600"></div>
+                        <div class="w-full h-[350px] bg-gradient-to-br from-purple-600 via-indigo-600 to-purple-800 flex items-center justify-center text-white text-2xl font-bold">
+                            {{ $project->title }}
+                        </div>
                     @endif
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60">
-                    </div>
                 </div>
             </div>
 
             <!-- Description Card -->
             <div class="lg:col-span-8 fade-up" style="animation-delay: 0.4s">
                 <div
-                    class="bg-white/5 backdrop-blur-3xl p-10 md:p-14 rounded-[3.5rem] border border-white/10 shadow-2xl">
-                    <h3 class="text-lg font-bold mb-6 text-white border-l-4 border-blue-500 pl-6">Project Overview</h3>
-                    <p class="text-gray-300 text-xl leading-relaxed font-medium">
+                    class="bg-white/90 backdrop-blur-xl p-8 sm:p-12 rounded-3xl border border-purple-100/80 shadow-lg">
+                    <h3 class="text-2xl font-extrabold mb-6 text-gray-900 border-l-4 border-purple-600 pl-4">Project Overview</h3>
+                    <p class="text-gray-700 text-lg leading-relaxed font-medium whitespace-pre-line">
                         {{ $project->description }}
                     </p>
                 </div>
@@ -95,26 +95,25 @@
             <!-- Action Card -->
             <div class="lg:col-span-4 fade-up" style="animation-delay: 0.5s">
                 <div
-                    class="bg-white/5 backdrop-blur-2xl p-10 rounded-[3.5rem] border border-white/10 shadow-2xl flex flex-col justify-between">
+                    class="bg-white/90 backdrop-blur-xl p-8 rounded-3xl border border-purple-100/80 shadow-lg flex flex-col justify-between space-y-6">
                     <div>
-                        <h3 class="text-xl font-bold mb-6 text-white">Manage Project</h3>
-                        <p class="text-gray-400 mb-8 text-sm">Update content or remove this project from
-                            your portfolio.</p>
+                        <h3 class="text-xl font-bold mb-3 text-gray-900">Kelola Proyek</h3>
+                        <p class="text-gray-600 text-sm">Perbarui konten atau hapus proyek ini dari portofolio Anda.</p>
                     </div>
 
-                    <div class="space-y-4">
+                    <div class="space-y-3">
                         <a href="{{ route('projects.edit', $project->id) }}"
-                            class="flex items-center justify-center gap-3 w-full bg-white text-black font-black py-5 rounded-2xl hover:bg-gray-200 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]">
-                            <span></span> Edit
+                            class="flex items-center justify-center gap-2 w-full bg-purple-600 text-white font-bold py-4 rounded-xl hover:bg-purple-700 transition-all duration-300 shadow-md hover:scale-[1.01]">
+                            ✏️ Edit Proyek
                         </a>
 
                         <form action="{{ route('projects.destroy', $project->id) }}" method="POST"
-                            onsubmit="return confirm('Are you sure you want to delete this project?')" class="w-full">
+                            onsubmit="return confirm('Apakah Anda yakin ingin menghapus proyek ini?')" class="w-full">
                             @csrf
                             @method('DELETE')
                             <button
-                                class="flex items-center justify-center gap-3 w-full bg-red-500/10 text-red-400 border border-red-500/20 font-bold py-5 rounded-2xl hover:bg-red-500 hover:text-white transition-all duration-300">
-                                <span></span> Delete
+                                class="flex items-center justify-center gap-2 w-full bg-red-50 text-red-600 border border-red-200 font-bold py-4 rounded-xl hover:bg-red-600 hover:text-white transition-all duration-300">
+                                🗑️ Hapus Proyek
                             </button>
                         </form>
                     </div>
